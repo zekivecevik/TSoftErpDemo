@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - T-Soft ERP Demo</title>
+    <link rel="stylesheet" href="~/css/detail.css" />
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="sidebar-logo">
+                    <div class="logo-icon">🚀</div>
+                    <div class="logo-text">T-Soft ERP</div>
+                </a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <!-- Ana Menü -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Ana Menü</div>
+                    <a href="/" class="menu-item active">
+                        <span class="menu-item-icon">📊</span>
+                        <span class="menu-item-text">Dashboard</span>
+                    </a>
+                    <a href="/Products" class="menu-item">
+                        <span class="menu-item-icon">📦</span>
+                        <span class="menu-item-text">Ürünler</span>
+                    </a>
+                    <a href="/Orders" class="menu-item">
+                        <span class="menu-item-icon">🛒</span>
+                        <span class="menu-item-text">Siparişler</span>
+                        <span class="menu-item-badge">8</span>
+                    </a>
+                    <a href="/Categories" class="menu-item">
+                        <span class="menu-item-icon">📁</span>
+                        <span class="menu-item-text">Kategoriler</span>
+                    </a>
+                    <a href="/Customers" class="menu-item">
+                        <span class="menu-item-icon">👥</span>
+                        <span class="menu-item-text">Müşteriler</span>
+                    </a>
+                </div>
+
+                <!-- Stok Yönetimi -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Stok Yönetimi</div>
+                    <a href="/Warehouse" class="menu-item">
+                        <span class="menu-item-icon">🏭</span>
+                        <span class="menu-item-text">Depolar</span>
+                    </a>
+                    <a href="/Products?filter=lowstock" class="menu-item">
+                        <span class="menu-item-icon">⚠️</span>
+                        <span class="menu-item-text">Kritik Stok</span>
+                        <span class="menu-item-badge">3</span>
+                    </a>
+                </div>
+
+                <!-- Raporlar -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Raporlar</div>
+                    <a href="/Reports/Sales" class="menu-item">
+                        <span class="menu-item-icon">📈</span>
+                        <span class="menu-item-text">Satış Raporu</span>
+                    </a>
+                    <a href="/Reports/Stock" class="menu-item">
+                        <span class="menu-item-icon">📋</span>
+                        <span class="menu-item-text">Stok Raporu</span>
+                    </a>
+                </div>
+
+                <!-- Ayarlar -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Sistem</div>
+                    <a href="/Settings" class="menu-item">
+                        <span class="menu-item-icon">⚙️</span>
+                        <span class="menu-item-text">Ayarlar</span>
+                    </a>
+                    <a href="/api/docs" class="menu-item">
+                        <span class="menu-item-icon">📚</span>
+                        <span class="menu-item-text">API Docs</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <div class="user-name">Admin</div>
+                        <div class="user-role">Yönetici</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Mobile Toggle Button -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">
+        ☰
+    </button>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Set active menu item based on current URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                const href = item.getAttribute('href');
+                
+                if (currentPath === href || (href !== '/' && currentPath.startsWith(href))) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
